@@ -1,0 +1,580 @@
+/* assets/css/profile.css - Aligned with main design system */
+
+/* ------------------------------------------
+ * PROFILE STYLES - Maroon Theme
+ * ------------------------------------------- */
+:root {
+    --profile-maroon-primary: #800000;
+    --profile-maroon-dark: #5c0000;
+    --profile-maroon-light: #fdf2f2;
+    --profile-maroon-accent: #a83232;
+    --profile-gold-accent: #d4af37;
+    --profile-border-radius-lg: 20px;
+    --profile-border-radius-md: 12px;
+    --profile-border-radius-sm: 8px;
+    --profile-shadow-lg: 0 12px 32px rgba(128, 0, 0, 0.15);
+    --profile-shadow-md: 0 6px 20px rgba(128, 0, 0, 0.12);
+    --profile-shadow-sm: 0 2px 8px rgba(128, 0, 0, 0.08);
+    --profile-gradient-maroon: linear-gradient(135deg, #800000 0%, #5c0000 100%);
+}
+
+/* Main profile container */
+.profile-container {
+    background: white;
+    border-radius: var(--profile-border-radius-lg);
+    box-shadow: var(--profile-shadow-lg);
+    overflow: hidden;
+    margin-top: 2rem;
+    border: none;
+}
+
+/* Profile Header - CHANGED TO WHITE */
+.profile-header {
+    background: white; /* Changed from maroon gradient to white */
+    color: var(--profile-maroon-dark); /* Text color stays maroon */
+    padding: 3rem 2rem;
+    position: relative;
+    text-align: center;
+    border-bottom: 3px solid var(--profile-maroon-light);
+    overflow: hidden; /* Add this */
+}
+
+.profile-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" preserveAspectRatio="none"><path d="M0,0 L1000,0 L1000,100 L0,100 Z" fill="rgba(128, 0, 0, 0.05)"/></svg>'); /* Lighter pattern */
+    z-index: 1; /* Add this */
+}
+
+.user-avatar {
+    width: 130px; /* Increased from 100px */
+    height: 130px; /* Increased from 100px */
+    background: var(--profile-maroon-light);
+    border-radius: 40%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3.5rem; /* Increased from 3rem */
+    color: var(--profile-maroon-primary);
+    margin: 0 auto 2rem; /* Increased bottom margin for more spacing */
+    border: 5px solid rgba(128, 0, 0, 0.1); /* Slightly thicker border */
+    box-shadow: 0 6px 20px rgba(128, 0, 0, 0.15); /* Enhanced shadow */
+    position: relative;
+    z-index: 2;
+    overflow: hidden;
+}
+
+/* Add this to handle images inside user-avatar */
+.user-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* This ensures image fills the circle */
+    border-radius: 40%; /* Match parent border-radius */
+}
+
+/* Add this to ensure all header content stays above background */
+.profile-header > :not(.profile-header::before) {
+    position: relative;
+    z-index: 2;
+}
+
+.user-id-badge {
+    background: var(--profile-maroon-light); /* Changed from white to maroon-light */
+    color: var(--profile-maroon-primary);
+    padding: 0.5rem 1.5rem;
+    border-radius: 25px;
+    font-weight: 600;
+    box-shadow: var(--profile-shadow-sm);
+    display: inline-block;
+    border: 1px solid rgba(128, 0, 0, 0.1);
+}
+
+/* Stat Cards */
+.stat-card {
+    background: white;
+    border-radius: var(--profile-border-radius-md);
+    padding: 1.5rem;
+    box-shadow: var(--profile-shadow-md);
+    transition: all 0.3s ease;
+    border: none;
+    height: 100%;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--profile-shadow-lg);
+}
+
+.stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: var(--profile-gradient-maroon);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.stat-card:hover::before {
+    opacity: 1;
+}
+
+.stat-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: var(--profile-border-radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    margin: 0 auto 1rem;
+    background: var(--profile-maroon-light);
+    color: var(--profile-maroon-primary);
+}
+
+.stat-value {
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+/* Tabs */
+.profile-tabs .nav-tabs {
+    border-bottom: 2px solid var(--profile-maroon-light);
+    padding: 0 2rem;
+}
+
+.profile-tabs .nav-tabs .nav-link {
+    border: none;
+    color: var(--profile-maroon-dark);
+    font-weight: 600;
+    padding: 1rem 1.5rem;
+    border-radius: var(--profile-border-radius-sm) var(--profile-border-radius-sm) 0 0;
+    transition: all 0.3s ease;
+    margin-bottom: -2px;
+    background: transparent;
+}
+
+.profile-tabs .nav-tabs .nav-link:hover {
+    color: var(--profile-maroon-primary);
+    background: var(--profile-maroon-light);
+}
+
+.profile-tabs .nav-tabs .nav-link.active {
+    background: var(--profile-maroon-primary);
+    color: white;
+    border-bottom: 2px solid var(--profile-maroon-primary);
+}
+
+.profile-tabs .tab-content {
+    background: white;
+    padding: 2rem;
+}
+
+/* Cattle Cards */
+.cattle-card {
+    border: none;
+    border-radius: var(--profile-border-radius-md);
+    overflow: hidden;
+    box-shadow: var(--profile-shadow-md);
+    transition: all 0.3s ease;
+    height: 100%;
+    position: relative;
+    background: white;
+}
+
+.cattle-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--profile-shadow-lg);
+}
+
+.cattle-card.listed {
+    border-left: 4px solid var(--profile-maroon-primary);
+}
+
+.cattle-img {
+    height: 200px;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+    width: 100%;
+}
+
+.cattle-card:hover .cattle-img {
+    transform: scale(1.05);
+}
+
+.cattle-badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    z-index: 10;
+}
+
+.price-tag {
+    background: var(--profile-maroon-primary);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 25px;
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+/* Health Badges */
+.health-badge {
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.health-excellent { 
+    background: linear-gradient(135deg, #d4edda, #c3e6cb);
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.health-good { 
+    background: linear-gradient(135deg, #d1ecf1, #bee5eb);
+    color: #0c5460;
+    border: 1px solid #bee5eb;
+}
+
+.health-fair { 
+    background: linear-gradient(135deg, #fff3cd, #ffeaa7);
+    color: #856404;
+    border: 1px solid #ffeaa7;
+}
+
+.health-poor { 
+    background: linear-gradient(135deg, #f8d7da, #f5c6cb);
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+.health-sick { 
+    background: linear-gradient(135deg, #f5c6cb, #f1b0b7);
+    color: #721c24;
+    border: 1px solid #f1b0b7;
+}
+
+/* Buttons in profile */
+.action-btn {
+    padding: 0.5rem 1.5rem;
+    border-radius: var(--profile-border-radius-lg);
+    font-weight: 600;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.btn-maroon {
+    background: var(--profile-gradient-maroon);
+    border: none;
+    color: white;
+    text-decoration: none;
+}
+
+.btn-maroon:hover {
+    background: var(--profile-maroon-dark);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: var(--profile-shadow-md);
+}
+
+.btn-outline-maroon {
+    background: transparent;
+    border: 2px solid var(--profile-maroon-primary);
+    color: var(--profile-maroon-primary);
+    text-decoration: none;
+}
+
+.btn-outline-maroon:hover {
+    background: var(--profile-maroon-primary);
+    color: white;
+    border-color: var(--profile-maroon-primary);
+}
+
+/* Modal */
+.profile-modal .modal-content {
+    border-radius: var(--profile-border-radius-lg);
+    border: none;
+    box-shadow: var(--profile-shadow-lg);
+}
+
+.profile-modal .modal-header {
+    background: var(--profile-gradient-maroon);
+    color: white;
+    border-radius: var(--profile-border-radius-lg) var(--profile-border-radius-lg) 0 0;
+    border: none;
+}
+
+/* Activity Items */
+.activity-item {
+    border-left: 4px solid transparent;
+    transition: all 0.3s ease;
+    padding: 1rem;
+    margin-bottom: 0.5rem;
+    border-radius: var(--profile-border-radius-sm);
+    background: white;
+    border: 1px solid var(--profile-maroon-light);
+}
+
+.activity-item:hover {
+    background: var(--profile-maroon-light);
+    border-left-color: var(--profile-maroon-primary);
+    transform: translateX(5px);
+}
+
+/* Empty State */
+.empty-state {
+    text-align: center;
+    padding: 4rem 2rem;
+    background: linear-gradient(135deg, var(--profile-maroon-light), white);
+    border-radius: var(--profile-border-radius-md);
+    border: 2px dashed var(--profile-maroon-accent);
+}
+
+.empty-state-icon {
+    font-size: 4rem;
+    color: var(--profile-maroon-primary);
+    margin-bottom: 1rem;
+    opacity: 0.7;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .profile-header {
+        padding: 2rem 1rem;
+    }
+    
+    .user-avatar {
+        width: 90px;
+        height: 90px;
+        font-size: 2.5rem;
+    }
+    
+    .stat-value {
+        font-size: 1.8rem;
+    }
+    
+    .cattle-img {
+        height: 180px;
+    }
+    
+    .profile-tabs .nav-tabs .nav-link {
+        padding: 0.75rem 1rem;
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .profile-header {
+        padding: 1.5rem 1rem;
+    }
+    
+    .user-avatar {
+        width: 80px;
+        height: 80px;
+        font-size: 2rem;
+    }
+    
+    .stat-card {
+        padding: 1rem;
+    }
+    
+    .stat-icon {
+        width: 50px;
+        height: 50px;
+        font-size: 1.5rem;
+    }
+    
+    .action-btn {
+        padding: 0.4rem 1rem;
+        font-size: 0.9rem;
+    }
+    
+    .profile-tabs .tab-content {
+        padding: 1rem;
+    }
+}
+
+/* Profile Upload Styles */
+.upload-btn-wrapper {
+    position: relative;
+    overflow: hidden;
+    display: inline-block;
+    margin-top: 10px;
+}
+
+.upload-btn-wrapper input[type=file] {
+    position: absolute;
+    left: 0;
+    top: 0;
+    opacity: 0;
+    cursor: pointer;
+    width: 100%;
+    height: 100%;
+}
+
+/* Image Gallery Styles */
+.image-upload-area {
+    border: 2px dashed var(--profile-maroon-primary);
+    border-radius: var(--profile-border-radius-md);
+    padding: 2rem;
+    text-align: center;
+    background: var(--profile-maroon-light);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-bottom: 1rem;
+}
+
+.image-upload-area:hover {
+    background: rgba(128, 0, 0, 0.1);
+    border-color: var(--profile-maroon-dark);
+}
+
+.image-upload-area.dragover {
+    background: rgba(128, 0, 0, 0.15);
+    border-color: var(--profile-maroon-dark);
+    transform: scale(1.01);
+}
+
+.upload-icon {
+    font-size: 3rem;
+    color: var(--profile-maroon-primary);
+    margin-bottom: 1rem;
+}
+
+/* Gallery Grid */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 15px;
+    margin-top: 1rem;
+}
+
+.gallery-item {
+    position: relative;
+    border-radius: var(--profile-border-radius-sm);
+    overflow: hidden;
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.gallery-item.primary {
+    border-color: var(--profile-maroon-primary);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    display: block;
+}
+
+.gallery-actions {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.gallery-item:hover .gallery-actions {
+    opacity: 1;
+}
+
+.gallery-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.gallery-btn:hover {
+    transform: scale(1.1);
+}
+
+.gallery-btn.primary {
+    background: var(--profile-maroon-primary);
+    color: white;
+}
+
+.gallery-btn.delete {
+    background: #dc3545;
+    color: white;
+}
+
+.gallery-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 1;
+}
+
+/* File Preview */
+.file-preview-list {
+    max-height: 200px;
+    overflow-y: auto;
+    border: 1px solid #dee2e6;
+    border-radius: var(--profile-border-radius-sm);
+    padding: 10px;
+    background: #f8f9fa;
+}
+
+.file-preview-item {
+    padding: 5px 0;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.file-preview-item:last-child {
+    border-bottom: none;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .gallery-grid {
+        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    }
+    
+    .gallery-item img {
+        height: 120px;
+    }
+}
+
+@media (max-width: 576px) {
+    .image-upload-area {
+        padding: 1rem;
+    }
+    
+    .upload-icon {
+        font-size: 2rem;
+    }
+    
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

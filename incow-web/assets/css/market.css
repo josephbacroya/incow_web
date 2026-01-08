@@ -1,0 +1,346 @@
+/* assets/css/market.css - Updated to use maroon theme but with white header */
+
+/* ------------------------------------------
+ * USE MAIN MAROON THEME VARIABLES
+ * ------------------------------------------- */
+:root {
+    /* Market inherits from main theme */
+    --market-primary: var(--maroon-primary);    /* #800000 */
+    --market-dark: var(--maroon-dark);          /* #5c0000 */
+    --market-light: var(--maroon-light);        /* #fdf2f2 */
+    --market-accent: var(--gold-accent);        /* #d4af37 */
+    
+    /* Gradients */
+    --gradient-market: var(--gradient-maroon);
+    --gradient-accent: var(--gradient-gold);
+    
+    /* Import from main system */
+    --border-radius-sm: 8px;
+    --border-radius-md: 12px;
+    --border-radius-lg: 20px;
+    --border-radius-xl: 30px;
+    
+    --shadow-sm: 0 2px 8px rgba(128, 0, 0, 0.08);
+    --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.15);
+    --shadow-xl: 0 20px 50px rgba(0, 0, 0, 0.2);
+    
+    --space-xs: 0.5rem;
+    --space-sm: 1rem;
+    --space-md: 1.5rem;
+    --space-lg: 2rem;
+    --space-xl: 3rem;
+    
+    --transition-fast: 0.2s ease;
+    --transition-normal: 0.3s ease;
+    --transition-slow: 0.5s ease;
+}
+
+/* ------------------------------------------
+ * MARKET HEADER - CHANGED TO WHITE WITH MAROON TEXT
+ * ------------------------------------------- */
+.marketplace-header {
+    background: white;
+    color: var(--maroon-dark);
+    padding: var(--space-xl) 0;
+    margin-bottom: var(--space-xl);
+    position: relative;
+    overflow: hidden;
+    border-bottom: 3px solid var(--maroon-light);
+}
+
+.marketplace-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" preserveAspectRatio="none"><path d="M0,50 C150,100 350,0 500,50 S850,0 1000,50 V100 H0 Z" fill="rgba(128, 0, 0, 0.03)"/></svg>');
+    background-size: 100% 100px;
+}
+
+.marketplace-header h1 {
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    font-weight: 800;
+    color: var(--maroon-dark);
+    text-shadow: none;
+}
+
+.marketplace-header .lead {
+    font-size: 1.25rem;
+    color: var(--maroon-primary);
+    max-width: 600px;
+    opacity: 0.9;
+}
+
+/* Badges in header */
+.marketplace-header .badge {
+    border: 1px solid var(--maroon-light);
+    background: var(--maroon-light);
+    color: var(--maroon-dark);
+}
+
+/* ------------------------------------------
+ * MARKET STATISTICS - Fixed overlapping issue
+ * ------------------------------------------- */
+.market-stats {
+    background: white;
+    border-radius: var(--border-radius-lg);
+    padding: var(--space-lg);
+    box-shadow: var(--shadow-xl);
+    margin-top: -60px; /* Reduced from -100px to prevent overlapping */
+    position: relative;
+    z-index: 10;
+    border: 1px solid var(--maroon-light);
+}
+
+/* ... rest of the CSS remains the same ... */
+
+/* ------------------------------------------
+ * FILTERS SIDEBAR - Updated colors
+ * ------------------------------------------- */
+.filter-sidebar {
+    background: white;
+    border-radius: var(--border-radius-lg);
+    padding: var(--space-lg);
+    box-shadow: var(--shadow-md);
+    position: sticky;
+    top: var(--space-lg);
+    border: none;
+}
+
+.filter-sidebar h4 {
+    color: var(--maroon-dark);
+    font-weight: 700;
+    margin-bottom: var(--space-md);
+    padding-bottom: var(--space-sm);
+    border-bottom: 2px solid var(--maroon-light);
+}
+
+.filter-sidebar .form-label {
+    font-weight: 600;
+    color: var(--maroon-dark);
+    margin-bottom: var(--space-xs);
+}
+
+.filter-sidebar .form-control:focus,
+.filter-sidebar .form-select:focus {
+    border-color: var(--maroon-primary);
+    box-shadow: 0 0 0 3px rgba(128, 0, 0, 0.1);
+}
+
+/* ------------------------------------------
+ * LISTING CARDS - Updated to maroon theme
+ * ------------------------------------------- */
+.listing-card {
+    background: white;
+    border: none;
+    border-radius: var(--border-radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    transition: all var(--transition-normal);
+    height: 100%;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.listing-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-xl);
+}
+
+.listing-card.featured {
+    border: 3px solid var(--gold-accent);
+    position: relative;
+}
+
+.listing-card.featured::before {
+    content: 'FEATURED';
+    position: absolute;
+    top: 15px;
+    right: -30px;
+    background: var(--gradient-gold);
+    color: white;
+    padding: 5px 30px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    transform: rotate(45deg);
+    z-index: 1;
+}
+
+/* Price Tag - Updated to maroon */
+.price-tag {
+    background: var(--gradient-maroon);
+    color: white;
+    padding: 0.5rem 1.5rem;
+    border-radius: 25px;
+    font-weight: 700;
+    font-size: 1.2rem;
+    display: inline-block;
+    box-shadow: 0 2px 5px rgba(128, 0, 0, 0.2);
+}
+
+/* Card Body Updates */
+.listing-card .card-body {
+    padding: var(--space-md);
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.listing-card .card-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--maroon-dark);
+    margin-bottom: var(--space-xs);
+    line-height: 1.3;
+}
+
+.listing-card .bg-light {
+    background: var(--maroon-light) !important;
+    border-radius: var(--border-radius-sm);
+    padding: 0.75rem 0.5rem;
+}
+
+/* Card Footer */
+.listing-card .card-footer {
+    background: var(--maroon-light);
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+    padding: var(--space-sm) var(--space-md);
+}
+
+/* ------------------------------------------
+ * PAGINATION - Updated colors
+ * ------------------------------------------- */
+.pagination .page-link {
+    border: none;
+    color: var(--maroon-primary);
+    padding: 0.75rem 1.25rem;
+    margin: 0 3px;
+    border-radius: var(--border-radius-sm);
+    transition: all var(--transition-fast);
+}
+
+.pagination .page-link:hover {
+    background: var(--maroon-light);
+    color: var(--maroon-dark);
+}
+
+.pagination .page-item.active .page-link {
+    background: var(--gradient-maroon);
+    color: white;
+    border: none;
+}
+
+/* ------------------------------------------
+ * QUICK STATS BAR - Updated to dark maroon
+ * ------------------------------------------- */
+.quick-stats-bar {
+    background: var(--maroon-dark);
+    color: white;
+    padding: var(--space-md) 0;
+    margin-top: var(--space-xl);
+}
+
+.quick-stats-bar .fs-4 {
+    font-size: 1.75rem;
+    font-weight: 700;
+}
+
+.quick-stats-bar small {
+    opacity: 0.8;
+    font-size: 0.875rem;
+}
+
+/* ------------------------------------------
+ * EMPTY STATE - Updated
+ * ------------------------------------------- */
+.empty-state {
+    text-align: center;
+    padding: var(--space-xl) var(--space-lg);
+    background: linear-gradient(135deg, var(--maroon-light), #f5f7fa);
+    border-radius: var(--border-radius-lg);
+    margin: var(--space-xl) 0;
+}
+
+/* ------------------------------------------
+ * ANIMATIONS
+ * ------------------------------------------- */
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.listing-card {
+    animation: slideInUp 0.4s ease-out;
+    animation-fill-mode: both;
+}
+
+.listing-card:nth-child(1) { animation-delay: 0.1s; }
+.listing-card:nth-child(2) { animation-delay: 0.2s; }
+.listing-card:nth-child(3) { animation-delay: 0.3s; }
+.listing-card:nth-child(4) { animation-delay: 0.4s; }
+.listing-card:nth-child(5) { animation-delay: 0.5s; }
+.listing-card:nth-child(6) { animation-delay: 0.6s; }
+
+/* ------------------------------------------
+ * RESPONSIVE DESIGN
+ * ------------------------------------------- */
+@media (max-width: 992px) {
+    .market-stats {
+        margin-top: -50px;
+        padding: var(--space-md);
+    }
+    
+    .market-stats .display-6 {
+        font-size: 2rem;
+    }
+    
+    .filter-sidebar {
+        position: static;
+        margin-bottom: var(--space-md);
+    }
+}
+
+@media (max-width: 768px) {
+    .marketplace-header {
+        padding: var(--space-lg) 0;
+        margin-bottom: var(--space-lg);
+    }
+    
+    .marketplace-header h1 {
+        font-size: 2.2rem;
+    }
+    
+    .market-stats {
+        margin-top: -30px;
+    }
+    
+    .listing-card.featured::before {
+        right: -25px;
+        padding: 4px 25px;
+        font-size: 0.7rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .marketplace-header h1 {
+        font-size: 1.8rem;
+    }
+    
+    .market-stats .display-6 {
+        font-size: 1.5rem;
+    }
+    
+    .filter-sidebar {
+        padding: var(--space-md);
+    }
+}

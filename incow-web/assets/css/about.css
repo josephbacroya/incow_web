@@ -1,0 +1,407 @@
+/* assets/css/about.css - Minimalist Team Layout */
+
+/* ------------------------------------------
+ * 1. USE MAIN DESIGN SYSTEM VARIABLES
+ * ------------------------------------------- */
+:root {
+    --maroon-base: #800000;
+    --maroon-dark: #5c0000;
+    --maroon-light: #fdf2f2;
+    --gradient-maroon: linear-gradient(135deg, var(--maroon-base) 0%, var(--maroon-dark) 100%);
+    --gradient-gold: linear-gradient(135deg, #d4af37 0%, #b8941b 100%);
+    
+    /* Minimalist spacing */
+    --space-xs: 0.5rem;
+    --space-sm: 1rem;
+    --space-md: 1.5rem;
+    --space-lg: 2rem;
+    --space-xl: 3rem;
+    
+    /* Minimalist shadows */
+    --shadow-sm: 0 2px 8px rgba(128, 0, 0, 0.05);
+    --shadow-md: 0 4px 12px rgba(128, 0, 0, 0.08);
+}
+
+/* Reset */
+* {
+    box-sizing: border-box;
+}
+
+/* ------------------------------------------
+ * 2. HERO SECTION (Minimalist)
+ * ------------------------------------------- */
+.hero {
+    background: var(--gradient-maroon);
+    color: white;
+    padding: var(--space-lg) 0;
+    margin-bottom: var(--space-lg);
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: var(--space-sm);
+}
+
+.hero p.lead {
+    font-size: 1.1rem;
+    opacity: 0.9;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* ------------------------------------------
+ * 3. MAIN CONTENT CARD (Minimalist)
+ * ------------------------------------------- */
+.about-card {
+    background: white;
+    border-radius: 12px;
+    padding: var(--space-lg);
+    box-shadow: var(--shadow-md);
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Section titles */
+.about-card h2 {
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: var(--maroon-base);
+    margin-bottom: var(--space-lg);
+    padding-bottom: var(--space-sm);
+    border-bottom: 2px solid var(--maroon-light);
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+}
+
+.about-card h2 i {
+    color: var(--maroon-base);
+}
+
+/* ------------------------------------------
+ * 4. MINIMALIST TEAM LAYOUT - Compact Grid
+ * ------------------------------------------- */
+.team-section {
+    margin: var(--space-xl) 0;
+}
+
+.team-title {
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: var(--maroon-base);
+    text-align: center;
+    margin-bottom: var(--space-md);
+    padding-bottom: var(--space-sm);
+    border-bottom: 2px solid var(--maroon-light);
+}
+
+.university-info {
+    text-align: center;
+    color: #666;
+    font-size: 1rem;
+    margin-bottom: var(--space-lg);
+    font-style: italic;
+}
+
+/* TEAM GRID - 4 columns, compact */
+.team-members-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-md);
+    margin-bottom: var(--space-xl);
+}
+
+/* Minimalist Team Card */
+.team-member {
+    background: white;
+    border-radius: 8px;
+    padding: var(--space-md);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid #f0f0f0;
+    text-align: center;
+    transition: transform 0.2s ease;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.team-member:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+}
+
+/* Compact Profile Image */
+.member-photo {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    margin-bottom: var(--space-sm);
+    overflow: hidden;
+    border: 2px solid var(--maroon-light);
+    background: #f8f8f8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.member-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Fallback initials */
+.member-initials {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--maroon-base);
+    background: #f8f8f8;
+}
+
+/* Compact Text */
+.member-name {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--maroon-dark);
+    margin-bottom: var(--space-xs);
+    line-height: 1.3;
+}
+
+.member-role {
+    font-size: 0.85rem;
+    color: var(--maroon-base);
+    background: var(--maroon-light);
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    margin-bottom: var(--space-xs);
+    display: inline-block;
+    font-weight: 500;
+}
+
+.member-course {
+    font-size: 0.8rem;
+    color: #666;
+    margin-bottom: 2px;
+}
+
+.member-year {
+    font-size: 0.75rem;
+    color: #888;
+    margin-bottom: var(--space-sm);
+    font-style: italic;
+}
+
+.member-responsibility {
+    font-size: 0.85rem;
+    color: #555;
+    line-height: 1.4;
+    margin-top: var(--space-sm);
+    flex-grow: 1;
+}
+
+/* Minimalist Social Links */
+.member-contact {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: var(--space-md);
+}
+
+.contact-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #f8f8f8;
+    color: #666;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    font-size: 0.9rem;
+}
+
+.contact-btn:hover {
+    background: var(--maroon-base);
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* Adviser - Single centered card */
+.adviser-row {
+    margin-top: var(--space-xl);
+    text-align: center;
+}
+
+.adviser-label {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--maroon-base);
+    margin-bottom: var(--space-md);
+    padding-bottom: var(--space-xs);
+    border-bottom: 1px solid var(--maroon-light);
+    display: inline-block;
+}
+
+.adviser-row .team-member {
+    max-width: 350px;
+    margin: 0 auto;
+    padding: var(--space-lg);
+}
+
+.adviser-row .member-photo {
+    width: 90px;
+    height: 90px;
+    border: 2px solid #f8e9a6;
+}
+
+/* ------------------------------------------
+ * 5. MISSION/VISION - Minimalist
+ * ------------------------------------------- */
+.mission-box, .vision-box {
+    padding: var(--space-md);
+    border-radius: 8px;
+    background: #f9f9f9;
+    height: 100%;
+    border-left: 3px solid var(--maroon-base);
+}
+
+.vision-box {
+    border-left-color: #d4af37;
+}
+
+.mission-box h4, .vision-box h4 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--maroon-dark);
+    margin-bottom: var(--space-sm);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* ------------------------------------------
+ * 6. RESPONSIVE DESIGN
+ * ------------------------------------------- */
+
+/* Tablets: 2 columns */
+@media (max-width: 992px) {
+    .team-members-row {
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--space-md);
+    }
+    
+    .about-card {
+        padding: var(--space-md);
+    }
+}
+
+/* Mobile: 1 column */
+@media (max-width: 768px) {
+    .team-members-row {
+        grid-template-columns: 1fr;
+        max-width: 400px;
+        margin: 0 auto var(--space-lg);
+    }
+    
+    .hero h1 {
+        font-size: 2rem;
+    }
+    
+    .hero p.lead {
+        font-size: 1rem;
+    }
+    
+    .about-card h2 {
+        font-size: 1.5rem;
+    }
+}
+
+/* Small phones */
+@media (max-width: 480px) {
+    .team-member {
+        padding: var(--space-sm);
+    }
+    
+    .member-photo {
+        width: 70px;
+        height: 70px;
+    }
+    
+    .member-name {
+        font-size: 1rem;
+    }
+    
+    .member-role {
+        font-size: 0.8rem;
+    }
+}
+
+/* ------------------------------------------
+ * 7. PARTNERSHIP & ORIGINS SECTIONS
+ * ------------------------------------------- */
+.partnership-section, .origins-section {
+    margin-bottom: var(--space-xl);
+}
+
+.partnership-section h2, .origins-section h2 {
+    font-size: 1.5rem;
+    margin-bottom: var(--space-md);
+}
+
+.academic-badge {
+    padding: var(--space-md);
+    border-radius: 8px;
+    background: #f9f9f9;
+    text-align: center;
+    border: 1px solid #eee;
+}
+
+.academic-badge i {
+    font-size: 3rem;
+    color: var(--maroon-base);
+    margin-bottom: var(--space-sm);
+}
+
+.academic-badge h4 {
+    font-size: 1.1rem;
+    color: var(--maroon-dark);
+    margin-bottom: 0.5rem;
+}
+
+.academic-badge p {
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 0;
+}
+
+/* Divider */
+.section-divider {
+    margin: var(--space-xl) 0;
+    border: none;
+    border-top: 1px solid #eee;
+}
+
+/* Utility classes */
+.text-maroon { color: var(--maroon-base) !important; }
+.text-maroon-dark { color: var(--maroon-dark) !important; }
+.bg-maroon-gradient { background: var(--gradient-maroon) !important; }
+
+/* Container fixes */
+.container-fluid.py-5 {
+    padding-top: var(--space-lg) !important;
+    padding-bottom: var(--space-lg) !important;
+}
+
+.container-fluid.py-5 .row {
+    margin: 0;
+    padding: 0;
+}
